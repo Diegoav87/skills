@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Scaffold the small per-repo configuration the other skills read:
 
-- **Issue tracker**: where specs and tickets live, written to `docs/agents/issue-tracker.md`
+- **Issue tracker**: where specs live, written to `docs/agents/issue-tracker.md`
 - **Labels**: the labels the skills apply, listed in the tracker template
 - **An `## Agent skills` block** in `CLAUDE.md` or `AGENTS.md` pointing at the tracker file and at `GLOSSARY.md`
 
@@ -20,8 +20,8 @@ Read whatever exists; don't assume:
 
 - `git remote -v`: is this a GitHub repo? Which one?
 - `CLAUDE.md` and `AGENTS.md` at the repo root: does either exist, and does it already have an `## Agent skills` block?
-- `docs/agents/`: output from an earlier run, including a `domain.md` older versions wrote
-- `.scratch/`: a sign that local markdown tickets are already in use
+- `docs/agents/`: output from an earlier run, including a `domain.md` older versions wrote, and an `issue-tracker.md` that still lists the `ready-for-agent`, `in-progress` or `needs-review` labels
+- `.scratch/`: a sign that local markdown specs are already in use
 - `GLOSSARY.md` at the root
 - **Documentation in another shape**: `docs/adr/`, `ARCHITECTURE.md` or `CONTEXT.md` files at any level, reference documents an earlier `## Agent skills` block registered, design docs, planning files from another skill system, a `CLAUDE.md` grown into an architecture description. List these; don't read them yet.
 
@@ -43,14 +43,14 @@ Take the questions in order, one answer each. Lead each with the recommended ans
 
 Show the user drafts of the `## Agent skills` block and `docs/agents/issue-tracker.md`, and let them edit before writing.
 
-Write the block into `CLAUDE.md` if it exists, else into `AGENTS.md` if that exists. If neither exists, ask which one to create. Write it in the language the file is written in. Replace an existing `## Agent skills` block in place, with all its subsections, and leave the rest of the file alone. Delete `docs/agents/domain.md` if an earlier run wrote it.
+Write the block into `CLAUDE.md` if it exists, else into `AGENTS.md` if that exists. If neither exists, ask which one to create. Write it in the language the file is written in. Replace an existing `## Agent skills` block in place, with all its subsections, and leave the rest of the file alone. Delete `docs/agents/domain.md` if an earlier run wrote it. An `issue-tracker.md` from an earlier run is rewritten from the current template, keeping any label names the user overrode; the retired labels stay on the tracker's old issues and nothing reads them.
 
 ```markdown
 ## Agent skills
 
 Read `GLOSSARY.md` at the repo root, if it exists, before exploring. Use its terms when you name things: code, tests, issues, commit messages.
 
-Specs and tickets live in [GitHub Issues / `.scratch/` / ...]; `ready-for-agent` marks work an agent may pick up. How to read and write them: `docs/agents/issue-tracker.md`.
+Specs live in [GitHub Issues / `.scratch/` / ...], and each slice of a spec is a pull request. How to read and write them: `docs/agents/issue-tracker.md`.
 ```
 
 Write `docs/agents/issue-tracker.md` from the template for the chosen tracker:
