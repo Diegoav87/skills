@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Push the current branch and open a pull request against main, with a body that shows the change, the evidence it works, and the risk of merging."
+description: "Push the current branch and open a pull request, with a body that shows the change, how to review it, the evidence it works, and the risk of merging."
 disable-model-invocation: true
 metadata:
   credits:
@@ -12,9 +12,9 @@ metadata:
 
 # PR
 
-Open a pull request for the current branch. The user running this skill is their permission to push. Merging stays with the user.
+Open a pull request for the current branch. The user running this skill, or `/implement`, is their permission to push. Merging stays with the user.
 
-The base is `main` unless the user names another branch.
+The base is `main` unless the user or `/implement` names another branch.
 
 ## 1. Check the branch is ready
 
@@ -23,7 +23,7 @@ Stop and say why if any of these fails:
 - You are on a branch other than the base.
 - The working tree has no uncommitted changes.
 - The branch has commits ahead of the base: `git log <base>..HEAD --oneline`.
-- The typecheck and the full test suite pass. Run them now; their output is the evidence in step 3. If part of the suite can't run here (a service it needs isn't up), carry on and say in the evidence what didn't run; stop only on a failure.
+- The typecheck and the full test suite pass on this commit. When `/implement` just ran them on it, that output is the evidence in step 3. Otherwise run them now. If part of the suite can't run here (a service it needs isn't up), carry on and say in the evidence what didn't run; stop only on a failure.
 
 If `gh` can't open a pull request here (no GitHub remote, not logged in), write the title and body to a file in the OS temp directory, report its path, and stop before pushing.
 
@@ -32,8 +32,8 @@ If the branch already has an open pull request (`gh pr view`), update its title 
 ## 2. Gather
 
 - The diff, `git diff <base>...HEAD`, and the commit list.
-- The tickets: every issue the commits or the conversation reference.
-- What the session already produced: `/implement`'s reading guide, a `/review` report and its blast-radius block. Build on them rather than redoing the work.
+- The spec and slice, or the issues, that the commits or the conversation reference.
+- What the session already produced: a `/review` report and its blast-radius block. Build on them rather than redoing the work.
 
 ## 3. Write the title and body
 
@@ -47,6 +47,16 @@ The body:
 <one or two sentences: what changes for the user, and why>
 
 <the smallest visual that makes the change clear>
+
+## How to review
+
+**Read first:** <the two or three places where a mistake would cost the most, each a `path:line` and one line on what to check there>
+
+**Then:** <the remaining files worth reading, in the order that makes the change easiest to follow, one line each>
+
+**Skip:** <generated files, and code that repeats a pattern the repo already has, naming the pattern>
+
+**Try it:** <the steps to see the change work on the reviewer's machine>
 
 ## Evidence
 
@@ -63,10 +73,11 @@ Closes #<n>
 ```
 
 - **Summary.** Pick the visual from [VISUALS.md](VISUALS.md): one, sometimes two.
+- **How to review.** The reviewer can't read every line with the same care, so rank the diff for them. Read first is where the risk is: money, permissions, state transitions, concurrency, migrations, anything the review flagged and you left. A change with nothing risky says so.
 - **Evidence.** Only from runs: the test output from step 1, a screenshot when the change is visible and the environment can take one, a test that failed before the change and passes after it. A new feature with no before shows only the after, and says so. Name anything you did not run.
 - **Door.** Two-way when reverting the merge undoes the change. One-way when it migrates or deletes data, changes an API or a format that something outside the repo consumes, or sends something out (emails, payments, notifications).
 - **Blast radius.** From the `/review` blast-radius block when it ran. Otherwise, name what calls the changed code beyond the diff, and how sure you are.
-- **Tickets.** `Closes #<n>` for each ticket the branch completes, `Part of #<n>` for a spec it only advances. Leave the line out on a local tracker.
+- **Issues.** `Part of #<n>` on a slice of a spec, `Closes #<n>` for each issue the branch completes and for the spec on its last pull request. Leave the line out on a local tracker.
 
 Redact secrets from any output you quote: tokens, keys, connection strings. Use the terms in `GLOSSARY.md`. Write in the language of the repo's commits and docs, as the `unslop` skill prescribes, and skip preambles.
 
@@ -74,4 +85,4 @@ Redact secrets from any output you quote: tokens, keys, connection strings. Use 
 
 1. `git push -u origin HEAD`. If the push is rejected, stop and report it; never force-push.
 2. Write the body to a file in the OS temp directory, then `gh pr create --base <base> --title "<title>" --body-file <file>`. Open it ready for review, not as a draft.
-3. Report the URL.
+3. Report the URL. If generated files (lockfiles, migration snapshots) make up most of the diff and `.gitattributes` doesn't mark them `linguist-generated`, say so: marking them collapses them in the diff the reviewer reads.
