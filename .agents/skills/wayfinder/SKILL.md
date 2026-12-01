@@ -20,7 +20,7 @@ Every map and ticket is an issue, so it has a **name**: its title. In everything
 
 The map is a single issue labelled `wayfinder:map`, the canonical artifact; its tickets are its child issues. The "Wayfinding operations" section of the tracker doc says how this repo expresses the map, children, blocking, claims, waiting, and the frontier. The issue tracker should have been provided to you. If not, tell the user to run `/setup-skills`.
 
-The map is an **index**, not a store. A decision lives in exactly one place, its ticket; the map holds only a one-line gist and the link.
+The map is an **index**, not a store. A decision lives in exactly one place, its ticket; the map holds only a one-line gist and the link. The same holds for Notes: a schedule, a list of sources, or a plan for the build lives in its own file or issue, and Notes holds one line and the link.
 
 ### The map body
 
@@ -60,7 +60,7 @@ Each ticket is a child issue of the map. Its body is one question, sized to one 
 <the decision or investigation this ticket resolves>
 ```
 
-Each ticket carries one `wayfinder:<type>` label: `research`, `prototype`, `grilling`, or `task`. `wayfinder:` labels are the only labels the map and its tickets carry: they are decisions, and the flow's labels such as `ready-for-agent` mark build work for `/implement`.
+Each ticket carries one `wayfinder:<type>` label: `research`, `prototype`, `grilling`, or `task`. `wayfinder:` labels are the only labels the map and its tickets carry.
 
 A session **claims** a ticket by assigning it to the user driving the map, first, before any other work, so concurrent sessions skip it.
 
