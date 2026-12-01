@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec with its slices and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Passed a wayfinder map and a piece of it, the source is the map instead of the c
 
 ## First, check a spec is worth it
 
-A spec earns its cost when the work spans **multiple sessions or multiple people**: it's the shared artifact that lets others pick up the work. If it fits one session for one dev, skip this skill and `/implement` from the conversation. Only continue below when the work is genuinely big or shared.
+A spec earns its cost when the work is **more than one slice**, or someone other than this session will build it. If it is one reviewable change, skip this skill and `/implement` from the conversation.
 
 A spec fixes decisions, so it waits for all of them. If the interview paused on a questionnaire and any question in it is still unanswered, stop and point the user at that issue; resume the grill once the answers are in.
 
@@ -20,13 +20,24 @@ A spec fixes decisions, so it waits for all of them. If the interview paused on 
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the vocabulary in `GLOSSARY.md` throughout the spec.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better: the ideal number is one.
+2. Decide where the feature is tested. Follow the repo's testing doc when it has one. Otherwise prefer the seams tests already use, at the highest point that still reaches the behaviour. The decision goes in Testing Decisions.
 
-Check with the user that these seams match their expectations.
+3. Cut the work into **slices**, as [Slices](#slices) describes, and show the user the list: each slice's title, what it delivers, and what it depends on. Iterate until they approve it. The slices become the pull requests they review.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `spec` and `ready-for-agent` labels. If the spec came from an issue labelled `needs-grilling`, remove that label from it.
+4. Write the spec using the template below, then publish it to the project issue tracker with the `spec` label. If the spec came from an issue labelled `needs-grilling`, remove that label from it.
 
 Include a section only when it has real content; omit empty ones rather than writing "N/A".
+
+## Slices
+
+A **slice** is one pull request: a tracer bullet the user can review in one sitting and try by hand.
+
+- Each slice cuts a narrow but complete path through every layer it needs (schema, API, UI, tests), and works end to end once merged.
+- One idea per slice. A slice that carries two is two slices.
+- A slice is a **two-way door**: reverting its merge undoes it. Whatever can't be reverted (a data migration, a contract something outside the repo consumes, a message sent) is a **one-way door**: give it its own slice, as late as the work allows, and mark it.
+- Prefactoring comes first, in its own slice: make the change easy, then make the easy change.
+- **Depends on** lists only the slices that must be merged before this one can start. Slices with no dependency between them are built in parallel, so cut along lines that let them be.
+- A **wide refactor** (one mechanical change that breaks call sites across the codebase) can't land as a vertical slice. Sequence it as expand, migrate, contract: add the new form beside the old; move the callers over in batches, one slice each; delete the old form in a last slice that depends on every batch.
 
 <spec-template>
 
@@ -44,35 +55,29 @@ A numbered list of user stories. Each user story should be in the format of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
-<user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
-</user-story-example>
-
 Cover every capability the feature delivers, enough to fix scope. Drop stories that restate each other.
 
 ## Implementation Decisions
 
-A list of implementation decisions that were made. This can include:
+The decisions that were made, grouped under a heading per area when there are many: modules built or modified and their interfaces, schema changes, API contracts, rules and their edge cases, architectural decisions.
 
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
+Point at existing code by path where a builder would otherwise hunt for it. Leave code that doesn't exist yet unnamed and unwritten.
 
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
-
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts.
 
 ## Testing Decisions
 
-A list of testing decisions that were made. Include:
+- What is tested at which level, and the reason for anything above the lowest level
+- Prior art for the tests (similar tests in the codebase)
+- What is verified by hand, and in which slice
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+## Slices
+
+Branch: `<the spec branch, named for the feature>`
+
+- [ ] 1. **<title>**: <what works end to end once this is merged>. Depends on: none.
+- [ ] 2. **<title>**: <what works end to end once this is merged>. Depends on: 1.
+- [ ] 3. **<title>**: <what works end to end once this is merged>. Depends on: 1, 2. One-way door: <what can't be reverted>.
 
 ## Out of Scope
 
@@ -83,3 +88,5 @@ A description of the things that are out of scope for this spec.
 Any further notes about the feature.
 
 </spec-template>
+
+`/implement` builds the slices and keeps the checklist true: it adds each slice's pull request to its line and ticks the box when that pull request merges.
