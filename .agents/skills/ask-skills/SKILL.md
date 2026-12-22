@@ -12,7 +12,7 @@ You don't remember every skill, so ask. Before stating what a skill does or reco
 
 Default to the shortest path that fits.
 
-- **Bug or one small change** → `/implement`. It builds the change on a branch, reviews it, and opens one pull request against `main`.
+- **Bug or one small change** → `/implement`. It builds the change on a branch, reviews it, and opens one pull request against the base branch.
 - **Feature that is one reviewable change** → `/grill-with-docs` to sharpen it, then `/implement` right here. The conversation is the spec.
 - **Feature that needs several slices** → the main flow below.
 - **A plan too big for one grill**: the tree keeps widening, or whole branches wait on research, prototypes, or other people → `/wayfinder`, in the grill's session if one is running, so it charts from what's settled. It records the open decisions as tickets on the tracker and settles one per session. When the map clears, `/to-spec` per piece it proposes, then the main flow from step 3.
@@ -23,10 +23,10 @@ Default to the shortest path that fits.
 
 1. **`/grill-with-docs`**: sharpen the idea by interview, in rounds; low-stakes calls get batched. Settled terms go into `GLOSSARY.md`.
 2. **`/to-spec`**: the conversation becomes a spec on the tracker. You approve its **slices**: each one is a pull request you can review in one sitting, with what it depends on.
-3. **`/implement <spec>`**: an orchestrator builds the slices in subagents. Each slice is built, checked, reviewed by the agent, fixed, and opened as a pull request against the **spec branch**. A slice starts only when what it depends on is merged; slices that don't depend on each other build in parallel.
+3. **`/implement <spec>`**: an orchestrator builds the slices in subagents. Each slice is built, checked, reviewed by the agent, fixed, and opened as a pull request against the **spec branch**. A slice starts only when what it depends on is merged; the rest build in parallel, except two that edit the same module or both add a database migration, which go one after the other.
 4. **You review each pull request** on GitHub while the next one builds: read the "How to review" section first, comment on lines, submit the review. `gh pr checkout <n>` puts it on your machine to try. Tell the agent to fix what you found, or run `/implement <spec>` again and it picks the comments up.
 5. **You merge the slice** into the spec branch when you accept it. `/implement <spec>` starts whatever that unblocked.
-6. **When every slice is merged**, `/implement <spec>` runs a closing review and opens the pull request from the spec branch into `main`. You try the whole feature and merge.
+6. **When every slice is merged**, `/implement <spec>` runs a closing review and opens the pull request from the spec branch into its base branch. You try the whole feature and merge.
 7. **`/retro <spec>`**: turns your review comments into checks and rules, so the next spec gets fewer of them.
 
 Keep steps 1 and 2 in one context window. Step 3 can start fresh: everything it needs is in the spec.

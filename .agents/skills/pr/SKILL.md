@@ -14,7 +14,7 @@ metadata:
 
 Open a pull request for the current branch. The user running this skill, or `/implement`, is their permission to push. Merging stays with the user.
 
-The base is `main` unless the user or `/implement` names another branch.
+The base is the one the user or `/implement` names. Otherwise take it from the repo's agent instructions or your memory of this project, and only then use the repo's default branch.
 
 ## 1. Check the branch is ready
 
@@ -23,7 +23,8 @@ Stop and say why if any of these fails:
 - You are on a branch other than the base.
 - The working tree has no uncommitted changes.
 - The branch has commits ahead of the base: `git log <base>..HEAD --oneline`.
-- The typecheck and the full test suite pass on this commit. When `/implement` just ran them on it, that output is the evidence in step 3. Otherwise run them now. If part of the suite can't run here (a service it needs isn't up), carry on and say in the evidence what didn't run; stop only on a failure.
+- The latest base is merged in: `git fetch`, then `git merge-base --is-ancestor origin/<base> HEAD`. If it isn't, merge it and run the checks again.
+- The typecheck, lint, the unit tests and the integration tests the change affects pass on this commit. CI runs the full integration suite; when CI can't run, run it here. When `/implement` just ran them on it, that output is the evidence in step 3. Otherwise run them now. If part of the suite can't run here (a service it needs isn't up), carry on and say in the evidence what didn't run; stop only on a failure.
 
 If `gh` can't open a pull request here (no GitHub remote, not logged in), write the title and body to a file in the OS temp directory, report its path, and stop before pushing.
 

@@ -21,7 +21,7 @@ A spec is one issue labelled `spec`. Its `## Slices` section names the spec bran
 - **What the user said in review**: `gh pr view <n> --json reviews,comments` for the review summaries and the conversation, and `gh api repos/{owner}/{repo}/pulls/<n>/comments` for the comments on lines.
 - **Try a pull request locally**: `gh pr checkout <n>`.
 - **Keep the checklist true**: a slice's line gains its pull request once one is open, `- [ ] 2. … (#57)`, and its box is ticked once that merges. Where the checklist and the pull requests disagree, the pull requests win. Edit with `gh issue edit <spec> --body-file <file>`.
-- The spec closes when the pull request from the spec branch into `main` merges. An agent never closes it.
+- The spec closes when the pull request from the spec branch into its base branch merges. An agent never closes it.
 
 ## Wayfinding operations
 
