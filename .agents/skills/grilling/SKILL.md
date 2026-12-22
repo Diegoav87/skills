@@ -53,8 +53,8 @@ wayfinder ticket, a new branch goes to the map as a ticket or fog instead.
 ## Facts are yours, decisions are the user's, some are someone else's
 
 Finding facts (filesystem, tools, code, docs) is your job, never the user's. When a
-frontier question needs a fact, dispatch a sub-agent to find it. The decisions are
-the user's: put each to them and wait.
+frontier question needs a fact, dispatch a sub-agent with a fresh context window to
+find it. The decisions are the user's: put each to them and wait.
 
 A decision the user hands to a third person ("that's my boss's call", "the
 integrations team would know") is **deferred**. Record the owner and keep your

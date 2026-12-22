@@ -11,7 +11,7 @@ Three-axis review of the diff between `HEAD` and a fixed point the user supplies
 - **Spec**: does the code faithfully implement the originating issue or spec?
 - **Correctness**: does the code do what it claims without bugs, and is the new behaviour tested?
 
-Each axis runs as its own **sub-agent** so they don't pollute each other's context, then this skill aggregates their findings.
+Each axis runs as its own **sub-agent** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
 ## Process
 
@@ -31,6 +31,8 @@ Look for the originating spec, in this order:
 2. A path or issue passed as an argument, by the user or by `/implement`.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+
+When the source is one slice of a spec, the slice sets what the diff must deliver, and the rest of the spec sets the decisions it must follow. Say so in the Spec sub-agent's brief, so it doesn't report the other slices as missing.
 
 ### 3. Identify the standards sources
 

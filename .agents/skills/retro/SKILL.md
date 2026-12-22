@@ -12,9 +12,9 @@ Look back at a coding session and propose changes to the agent's **environment**
 
 Call the Skill tool with "writing-for-agents"; it governs every rule and pointer you write.
 
-Default to the current session. If the user names another, find its log on this machine.
+Default to the current session. If the user names another, find its log on this machine. If they name a spec or a pull request, the sources are every pull request of that work and the sessions that built it, subagents included; read the session logs in subagents so this context holds only what they extract.
 
-List the mistakes, each with its evidence (a quote, a file): every time the user corrected the agent, every finding the review raised, every time the agent spent long finding something or worked without information it needed.
+List the mistakes, each with its evidence (a quote, a file): every time the user corrected the agent, every comment the user left reviewing a pull request (line comments included), every finding the review raised, every time the agent spent long finding something or worked without information it needed.
 
 ## 2. Find the fix for each
 
