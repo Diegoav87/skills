@@ -36,7 +36,7 @@ A **slice** is one pull request: a tracer bullet the user can review in one sitt
 - One idea per slice. A slice that carries two is two slices.
 - A slice is a **two-way door**: reverting its merge undoes it. Whatever can't be reverted (a data migration, a contract something outside the repo consumes, a message sent) is a **one-way door**: give it its own slice, as late as the work allows, and mark it.
 - Prefactoring comes first, in its own slice: make the change easy, then make the easy change.
-- **Depends on** lists only the slices that must be merged before this one can start. Slices with no dependency between them are built in parallel, so cut along lines that let them be.
+- **Depends on** lists only the slices that must be merged before this one can start. Slices with no dependency between them are built in parallel, so cut along lines that let them be. Two slices that both add a database migration, or both edit the same module, can't be built side by side: make the later one depend on the earlier one.
 - A **wide refactor** (one mechanical change that breaks call sites across the codebase) can't land as a vertical slice. Sequence it as expand, migrate, contract: add the new form beside the old; move the callers over in batches, one slice each; delete the old form in a last slice that depends on every batch.
 
 <spec-template>
@@ -74,6 +74,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 ## Slices
 
 Branch: `<the spec branch, named for the feature>`
+Base: `<the branch it is cut from and merges into; the repo's default unless the user or the repo's instructions name another>`
 
 - [ ] 1. **<title>**: <what works end to end once this is merged>. Depends on: none.
 - [ ] 2. **<title>**: <what works end to end once this is merged>. Depends on: 1.
